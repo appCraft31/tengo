@@ -22,6 +22,13 @@ namespace TenGo.Tests
             // Ajouts 4.0 (tutoriel jouable), sans équivalent Swift.
             Assert.AreEqual("tutorial_skip step=1", AnalyticsCatalog.TutorialSkip(1).ToString());
             Assert.AreEqual("welcome_gift via=skip coins=50 hints=2", AnalyticsCatalog.WelcomeGift("skip", 50, 2).ToString());
+            // Entonnoir d'activation (4.0.2).
+            Assert.AreEqual("tutorial_begin first_run=1", AnalyticsCatalog.TutorialBegin(true).ToString());
+            Assert.AreEqual("level_start level_name=daily", AnalyticsCatalog.LevelStart("daily").ToString());
+            Assert.AreEqual("first_chain_complete mode=normal length=3 seconds_since_first_open=38",
+                AnalyticsCatalog.FirstChainComplete("normal", 3, 38).ToString());
+            Assert.AreEqual("second_game_start mode=rush seconds_since_first_open=100",
+                AnalyticsCatalog.SecondGameStart("rush", 100).ToString());
         }
 
         [Test]

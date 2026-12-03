@@ -128,6 +128,20 @@ namespace TenGo.Core
             new AnalyticsEvent("first_game_complete").Add("mode", mode).Add("score", score).Add("success", won ? 1 : 0)
                 .Add("seconds_since_first_open", secondsSinceFirstOpen);
 
+        // MARK: Entonnoir d'activation (4.0.2, plan marketing)
+
+        public static AnalyticsEvent TutorialBegin(bool firstRun) =>
+            new AnalyticsEvent("tutorial_begin").Add("first_run", firstRun ? 1 : 0);
+
+        public static AnalyticsEvent LevelStart(string mode) => new AnalyticsEvent("level_start").Add("level_name", mode);
+
+        public static AnalyticsEvent FirstChainComplete(string mode, int length, long secondsSinceFirstOpen) =>
+            new AnalyticsEvent("first_chain_complete").Add("mode", mode).Add("length", length)
+                .Add("seconds_since_first_open", secondsSinceFirstOpen);
+
+        public static AnalyticsEvent SecondGameStart(string mode, long secondsSinceFirstOpen) =>
+            new AnalyticsEvent("second_game_start").Add("mode", mode).Add("seconds_since_first_open", secondsSinceFirstOpen);
+
         static string Truncate(string s, int max) => s == null ? "" : s.Length <= max ? s : s.Substring(0, max);
     }
 }

@@ -81,6 +81,9 @@ namespace TenGo.Core
         /// Première ouverture, en secondes de référence Swift.
         public const string FirstOpenAt = "tenGO_firstOpenAt";
         public const string FirstGameStartLogged = "tenGO_firstGameStartLogged";
+        /// Entonnoir d'activation (4.0.2) : première chaîne journalisée, deuxième partie attendue.
+        public const string FirstChainLogged = "tenGO_firstChainLogged";
+        public const string SecondGamePending = "tenGO_secondGamePending";
 
         // MARK: - Clés composées
 

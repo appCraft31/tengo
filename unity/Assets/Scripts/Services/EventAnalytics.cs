@@ -23,6 +23,11 @@ namespace TenGo.Services
             SetUserProperty(AnalyticsCatalog.FirstGameDoneProperty, "yes");
         }
 
+        public void LevelStart(string mode) => Send(AnalyticsCatalog.LevelStart(mode));
+        public void FirstChainComplete(string mode, int length, long seconds) => Send(AnalyticsCatalog.FirstChainComplete(mode, length, seconds));
+        public void SecondGameStart(string mode, long seconds) => Send(AnalyticsCatalog.SecondGameStart(mode, seconds));
+        public void TutorialBegin(bool firstRun) => Send(AnalyticsCatalog.TutorialBegin(firstRun));
+
         public void FlowerUsed(int power, int chainLength) => Send(AnalyticsCatalog.FlowerUsed(power, chainLength));
         public void FlowerPlaced(int power) => Send(AnalyticsCatalog.FlowerPlaced(power));
         public void BoosterUsed(string id) => Send(AnalyticsCatalog.BoosterUsed(id));
