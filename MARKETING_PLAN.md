@@ -153,7 +153,7 @@ Impact, effort et risque de 1 (faible) à 3 (fort). Confiance : niveau de preuve
 
 | # | Action | Impact | Effort | Risque | Confiance | Statut |
 |---|---|---|---|---|---|---|
-| A1 | Play : catégorie Word → Puzzle, tags | 3 | 1 | 1 | haute (constat vérifié) | **enregistré** le 3 déc. ; envoi en examen bloqué par la déclaration de statut professionnel (Nicolas) |
+| A1 | Play : catégorie Word → Puzzle, tags | 3 | 1 | 1 | haute (constat vérifié) | **en examen** depuis le 3 déc., envoyé avec la release 4.0.2 |
 | A2 | Instrumenter l'entonnoir d'activation | 2 | 1 | 1 | haute | **fait**, commit `af62dbc` ; 4.0.2 en test : Android (20) piste interne, iOS (285) TestFlight |
 | A3 | Rétablir la lecture GA4 | 2 | 1 | 1 | haute | **fait** le 3 déc. |
 | A4 | Texte promotionnel iOS « Connect. Make 10. Relax. » (modifiable sans revue, non indexé) | 1 | 1 | 1 | moyenne | **en ligne** le 3 déc. sur la 4.0.1 (EN ×4, FR, JA), expérience n° 107 |
