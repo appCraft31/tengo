@@ -32,9 +32,15 @@ Entonnoir App Store, 2 novembre – 1er décembre 2026 **[mesuré]** :
 
 Sur 90 jours : 216 visites de fiche contre **2 683** sur les 90 jours précédents (pour seulement 4 262
 apparitions) **[mesuré]**. Des visites sans apparitions ne viennent pas de la recherche : c'est un trafic externe
-(liens, publicités) qui s'est arrêté **[hypothèse : campagnes TikTok / Google Ads de l'été, dossiers
-`marketing/tiktok` et `marketing/google-ads` datés de septembre]**. La baisse organique réelle est plus modérée :
-23 → 13 téléchargements sur 28 jours, dont « autre app » 9 → 3.
+qui s'est arrêté. **Ce n'est pas de la publicité** : aucune campagne n'a tourné sur le jeu ces derniers mois
+(confirmé par Nicolas le 3 décembre ; les dossiers `marketing/tiktok` et `marketing/google-ads` n'ont pas donné lieu
+à une diffusion). La source est mesurée : sur 180 jours, « App referrer » (un lien ouvert depuis une autre app)
+apporte 2 409 visites de fiche et 123 téléchargements sur 211, dont environ 2 369 visites et 108 téléchargements
+entre le 5 juin et le 2 septembre, surtout aux États-Unis (1 071 visites) **[mesuré]**. L'app d'origine n'est pas
+identifiable dans App Store Connect **[inconnu]** : promo croisée d'une autre app du catalogue, lien partagé ou
+mise en avant tierce. Conséquence : le premier canal historique de Ten Go est le lien depuis une autre app, ce qui
+fait de la promotion croisée (§ 7) le levier d'acquisition le mieux étayé. La baisse organique réelle est plus
+modérée : 23 → 13 téléchargements sur 28 jours, dont « autre app » 9 → 3.
 
 ### 1.3 Deux renommages ont déjà coûté des apparitions
 
@@ -47,8 +53,11 @@ changement de nom avant cette date, et ne renommer qu'une fiche à la fois.
 
 Vérifié sur la fiche publique : `"applicationCategory":"GAME_WORD"` **[mesuré]**. Ten Go apparaît donc parmi les jeux
 de mots et pas parmi les casse-tête. C'est une cause plausible des 3 installations en 28 jours et de l'absence du
-top 30 sur 59 recherches testées le 9 novembre. À corriger dans la Play Console (catégorie **Puzzle**, tags « Puzzle »,
-« Number », « Logic », « Brain »/« Casual » selon la liste proposée) : action manuelle, non exposée par l'API.
+top 30 sur 59 recherches testées le 9 novembre. **Corrigé dans la Play Console le 3 décembre** : catégorie
+« Réflexion » (Puzzle) et tags Casse-tête, Casse-tête logique, Entraînement cérébral, Jeux très grand public,
+Réflexion (avant : « Jeux de lettres », « Jeu d'alignement »). Le changement est **enregistré mais pas encore envoyé
+en examen** : la console exige d'abord la déclaration du statut de professionnel au niveau de l'appli (déclaration
+légale, laissée à Nicolas), puis « Envoyer 1 modification pour examen ». Journalisé dans l'expérience n° 107.
 
 ### 1.5 Monétisation : un revenu par actif élevé, porté par des sessions très longues
 
@@ -60,9 +69,9 @@ iPhone, 28 jours jusqu'au 29 novembre **[mesuré]** :
 - **14,7 publicités par actif et par jour** (repère 0,95), 49 minutes par session (repère 8), 91 % de sessions engagées.
 
 Lecture : le revenu par actif ne vient pas d'un bon eCPM (il est sous le repère) mais du **temps de jeu** : environ une
-publicité toutes les 7 minutes sur des sessions de 49 minutes, chez 2 à 4 joueurs très fidèles. C'est un signal de
-qualité du cœur de jeu, pas une preuve de rentabilité généralisable : avec 3,6 actifs par jour, un seul gros joueur
-déplace toute la moyenne.
+publicité toutes les 7 minutes sur des sessions de 49 minutes. GA4 (§ 1.6) précise qui : **2 joueurs au Japon
+totalisent 81 % du temps de jeu** des 28 derniers jours. C'est un signal de qualité du cœur de jeu pour qui franchit
+le début, pas une preuve de rentabilité généralisable : le revenu par actif est celui de deux personnes.
 
 Points vérifiés dans le code :
 
@@ -79,10 +88,30 @@ Points vérifiés dans le code :
 
 - Firebase, 28 jours, toutes plateformes : 59 `first_open`, 46 joueurs ayant terminé une partie, 974 parties
   (21 par joueur), 31 joueurs ayant planté une graine, 25 ayant posé une fleur **[mesuré]**.
-- Pays des actifs : Japon 29, France 15, États-Unis 14. Le Japon est le premier pays en joueurs alors qu'il n'apporte
-  qu'un téléchargement iOS sur 28 jours : ce sont probablement des joueurs anciens restés fidèles **[hypothèse]**,
-  ce qui soutient l'expérimentation japonaise.
-- Rétention semaine 4 à 4,5 % mais cohorte indiquée à 0 : **chiffre inexploitable**. J1 et J7 ne sont pas mesurés.
+- Rétention semaine 4 à 4,5 % mais cohorte indiquée à 0 : **chiffre inexploitable**.
+
+GA4 lu directement (propriété 544122730, 28 jours jusqu'au 2 décembre) **[mesuré]** ; ces chiffres remplacent les
+agrégats ci-dessus quand ils diffèrent (comptage par utilisateur et non par appareil-jour) :
+
+- 65 actifs, 58 nouveaux, 181 sessions. Les 58 nouveaux cumulent 13 199 s d'engagement (**3,8 minutes chacun**) ;
+  17 joueurs revenants cumulent 411 081 s.
+- **Japon : 2 actifs pour 344 118 s, soit 81 % du temps total.** France 15 actifs / 63 104 s, États-Unis 13 / 3 363 s.
+  Le « Japon 29 » de l'audit agrégé comptait des actifs-jours, pas des personnes. Le japonais reste un marché à
+  tester, mais la preuve repose sur deux joueurs.
+- 18 actifs sans pays pour 12 s au total : robots ou tests, à exclure des taux.
+- **Android ne retient pas** : 4.0.0, 20 actifs pour 2 370 s ; 4.0.1, 6 actifs pour 841 s (environ 2 minutes par
+  joueur). iOS : 4.0.0, 9 actifs / 134 682 s ; 4.0.1, 9 / 141 688 s ; 3.2.0, 9 / 71 528 s.
+- Actifs par semaine, semaines 45 à 49 : 20, 27, 13, 9, 3 (la dernière est incomplète).
+- **Entonnoir d'activation : 58 `first_open` → 29 joueurs lancent une première partie → 15 la terminent (26 %).**
+  `tutorial_complete` 9 joueurs, `tutorial_skip` 12 joueurs : plus de joueurs passent le tutoriel qu'ils ne le
+  terminent. `app_remove` 11 (Android seulement).
+- Boucle longue : `seed_planted` 12 joueurs, `flower_placed` 7, `daily_challenge_played` 3.
+- Publicité : `rewarded_offer_view` 2 330 (12 joueurs), `rewarded_started` 245 (7), `rewarded_completed` 99 (4),
+  `ad_impression` 1 627 (10 joueurs). `iap_tapped` 7 (2 joueurs), aucun achat.
+
+Lecture : le problème n° 1 après le clic en recherche est **l'activation**, pas la rétention des joueurs engagés.
+Un joueur sur deux ne lance pas de partie, un sur quatre en termine une. J1 et J7 par cohorte restent à lire une fois
+la 4.0.2 diffusée (trop peu de joueurs par cohorte aujourd'hui pour un taux fiable).
 
 ### 1.7 Accès aux données
 
@@ -90,12 +119,11 @@ Points vérifiés dans le code :
 |---|---|
 | App Store Connect | accessible (plateforme AppCraft, entonnoir, sources, pays, expériences) |
 | AdMob | accessible (revenus et formats) |
-| Firebase / GA4 | chiffres agrégés disponibles via la plateforme ; **la propriété GA4 `tengo-b62b1` n'est pas lisible par l'API** (elle est dans un autre compte Analytics que ceux ouverts au compte de service) |
+| Firebase / GA4 | **accessible depuis le 3 décembre** : propriété 544122730 (compte Analytics 398328898), compte de service `fastlane-deploy@mesappsios.iam.gserviceaccount.com` ajouté en Lecteur |
 | Google Play | installations disponibles ; catégorie vérifiée sur la fiche publique |
 
-Pour rétablir GA4 : dans Analytics (compte `appcraft31`), Admin → Gestion des accès au compte → ajouter
-`fastlane-deploy@mesappsios.iam.gserviceaccount.com` en Lecteur sur le compte qui contient `tengo-b62b1`. Sans cela,
-ni rétention par cohorte ni entonnoir par version ne sont calculables.
+Lecture : `python3 -I ~/.claude/skills/ga-analytics/scripts/ga.py query 544122730 '<requête>'`. Aucune dimension
+personnalisée n'est encore déclarée (§ 6).
 
 ## 2. Écarts entre les recommandations de départ et l'existant
 
@@ -125,10 +153,10 @@ Impact, effort et risque de 1 (faible) à 3 (fort). Confiance : niveau de preuve
 
 | # | Action | Impact | Effort | Risque | Confiance | Statut |
 |---|---|---|---|---|---|---|
-| A1 | Play : catégorie Word → Puzzle, tags | 3 | 1 | 1 | haute (constat vérifié) | à faire dans la Play Console, sur validation |
-| A2 | Instrumenter l'entonnoir d'activation | 2 | 1 | 1 | haute | **fait**, commit `af62dbc`, à livrer en 4.0.2 |
-| A3 | Rétablir la lecture GA4 | 2 | 1 | 1 | haute | 1 clic côté compte |
-| A4 | Texte promotionnel iOS « Connect. Make 10. Relax. » (modifiable sans revue, non indexé) | 1 | 1 | 1 | moyenne | fichiers prêts, sur validation |
+| A1 | Play : catégorie Word → Puzzle, tags | 3 | 1 | 1 | haute (constat vérifié) | **enregistré** le 3 déc. ; envoi en examen bloqué par la déclaration de statut professionnel (Nicolas) |
+| A2 | Instrumenter l'entonnoir d'activation | 2 | 1 | 1 | haute | **fait**, commit `af62dbc` ; 4.0.2 en test : Android (20) piste interne, iOS (285) TestFlight |
+| A3 | Rétablir la lecture GA4 | 2 | 1 | 1 | haute | **fait** le 3 déc. |
+| A4 | Texte promotionnel iOS « Connect. Make 10. Relax. » (modifiable sans revue, non indexé) | 1 | 1 | 1 | moyenne | **en ligne** le 3 déc. sur la 4.0.1 (EN ×4, FR, JA), expérience n° 107 |
 | A5 | Réordonner les captures (règle visible, pas de stats en 3e) | 3 | 2 | 1 | moyenne (taux de clic 1,2 %) | plan prêt, rendu à valider |
 | A6 | Sous-titres et mots-clés FR / EN / JA, nom FR et JA | 3 | 1 | 2 | moyenne | fichiers prêts ; **pas avant le 19 décembre** |
 | A7 | Promotion croisée depuis Zellige et Binero | 2 | 2 | 1 | moyenne (« autre app » convertit à 75 %) | spécification prête |
@@ -263,7 +291,7 @@ verts. Ils n'arriveront dans les données qu'avec une version 4.0.2.
 
 Angles morts restants :
 
-- GA4 illisible par l'API (§ 1.7) : rétention J1/J7/J30 et comparaison 4.0.x contre 3.x impossibles en attendant.
+- Rétention J1/J7/J30 par cohorte : lisible dans GA4 depuis le 3 décembre, mais cohortes trop petites pour conclure.
 - Paramètres à déclarer comme dimensions personnalisées dans GA4 (non rétroactif) : `level_name`, `mode`,
   `placement`, `ad_format`, `source`, `step`, `seconds_since_first_open` (métrique), `length` (métrique).
 - Temps de la première chaîne **dans le tutoriel** : non mesuré (seulement en partie réelle).
@@ -334,7 +362,7 @@ pas de 1/60 s dans `Logs/video/`, puis assembler avec ffmpeg et rendre le son pa
 
 | Jours | Technique | Commercial | Qui valide |
 |---|---|---|---|
-| 1–3 (3–5 déc.) | Fait : audit, entonnoir d'activation, métadonnées prêtes. À faire : accès GA4, dimensions personnalisées | **Play : catégorie Puzzle** ; texte promotionnel iOS | Nicolas (console, compte) |
+| 1–3 (3–5 déc.) | Fait : audit, entonnoir d'activation, métadonnées prêtes. Fait aussi le 3 déc. : accès GA4, 4.0.2 en test (Android 20, iOS 285). À faire : dimensions personnalisées | Fait : texte promotionnel iOS, catégorie et tags Play enregistrés. **À faire : déclaration de statut professionnel puis envoi en examen** | Nicolas (console) |
 | 4–7 (6–9 déc.) | Captures : nouvelle mise en scène et réordonnancement ; version 4.0.2 (analytics seulement) en test interne | Bilan Play prévu le 7 décembre (expérience n° 80) ; maquettes de captures à valider | Nicolas |
 | 8–14 (10–16 déc.) | Option `-record` de l'Autopilot ; carte de promo croisée Zellige → Ten Go | 3 premières vidéos (n° 1, 3, 5) en EN et JA ; 4.0.2 en production si le test interne est propre | Nicolas avant chaque publication |
 | 15–21 (17–23 déc.) | Carte Binero → Ten Go | **19 décembre** : clôture des expériences n° 80 et 90, puis envoi des sous-titres, mots-clés et captures (une expérience journalisée) ; 3 vidéos par semaine | Nicolas |
@@ -358,10 +386,12 @@ Aucune fonctionnalité avant ce constat.
 | Actifs par jour | Firebase | 3,6 | 10 à 15 |
 | Tutoriel terminé / commencé | `tutorial_complete` / `tutorial_begin` | non mesuré | 80 % |
 | Temps médian jusqu'à la première chaîne | `first_chain_complete` | non mesuré | à établir |
-| Première partie terminée / `first_open` | `first_game_complete` | non mesuré | 60 % |
+| Première partie terminée / `first_open` | `first_game_complete` | 26 % (15 sur 58, GA4) | 60 % |
 | Deuxième partie lancée / première terminée | `second_game_start` | non mesuré | 50 % |
 | Joueurs qui posent une fleur / qui plantent une graine | `flower_placed` / `seed_planted` | 25 / 31 joueurs | suivre |
-| Rétention J1, J7, J30 | GA4 (accès à rétablir) | inconnue | J1 25 % |
+| Rétention J1, J7, J30 | GA4 | cohortes trop petites | J1 25 % |
+| Temps d'engagement par nouveau joueur | GA4 | 3,8 min sur 28 j | 10 min |
+| Part du temps de jeu des 2 premiers joueurs | GA4 | 81 % | sous 50 % |
 | Publicités par actif et par jour | AdMob / Firebase | 14,7 | ne pas augmenter |
 | eCPM par format et par pays | AdMob | 6,13 € global | suivre, vidéo récompensée à part |
 | Vidéos récompensées terminées / lancées | `rewarded_completed` / `rewarded_started` | 46 % | comprendre l'écart |
