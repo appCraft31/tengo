@@ -23,5 +23,16 @@ namespace TenGo.Core
 
         /// `first_game_complete` (mode, score, success, seconds_since_first_open).
         void FirstGameComplete(string mode, int score, bool won, long secondsSinceFirstOpen);
+
+        /// `level_start` (level_name) : début de chaque partie, pendant de `level_end`.
+        void LevelStart(string mode);
+
+        /// `first_chain_complete` (mode, length, seconds_since_first_open) : première
+        /// chaîne validée de l'installation, hors tutoriel.
+        void FirstChainComplete(string mode, int length, long secondsSinceFirstOpen);
+
+        /// `second_game_start` (mode, seconds_since_first_open) : première partie
+        /// lancée après la toute première partie terminée.
+        void SecondGameStart(string mode, long secondsSinceFirstOpen);
     }
 }
