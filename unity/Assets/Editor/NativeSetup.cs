@@ -11,13 +11,13 @@ namespace TenGo.Editor
 {
     /// Réglages des SDK natifs (étape 7), appelés par `ProjectSetup.Apply` et
     /// avant chaque build (`IPreprocessBuildWithReport`) :
-    /// - symboles TENGO_ADMOB / TENGO_FIREBASE / TENGO_IAP pour Android et iOS ;
+    /// - symboles TENGO_ADMOB / TENGO_FIREBASE / TENGO_IAP / TENGO_UGS pour Android et iOS ;
     /// - identifiants d'app AdMob dans les réglages du plugin Google Mobile Ads ;
     /// - gabarits Gradle (EDM y écrit les dépendances Android) ;
     /// - fichiers Firebase copiés depuis les apps natives (`FirebaseConfig`).
     public static class NativeSetup
     {
-        public static readonly string[] Defines = { "TENGO_ADMOB", "TENGO_FIREBASE", "TENGO_IAP" };
+        public static readonly string[] Defines = { "TENGO_ADMOB", "TENGO_FIREBASE", "TENGO_IAP", "TENGO_UGS" };
         const string PluginDir = "Assets/Plugins/Android";
         static readonly string[] Templates = { "mainTemplate.gradle", "gradleTemplate.properties", "settingsTemplate.gradle" };
 

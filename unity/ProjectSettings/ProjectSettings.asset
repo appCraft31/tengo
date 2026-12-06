@@ -740,8 +740,8 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
   scriptingDefineSymbols:
-    Android: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP
-    iPhone: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP
+    Android: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP;TENGO_UGS
+    iPhone: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP;TENGO_UGS
   additionalCompilerArguments: {}
   platformArchitecture:
     iPhone: 1
@@ -844,11 +844,11 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 
+  cloudProjectId: 9b5cfce2-bbc0-4572-9386-1f3c94ca3e50
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: 
-  organizationId: 
+  projectName: 'Ten Go: Number Math Puzzle'
+  organizationId: 5ad982ee-e7d6-492d-0000-0840563e7264
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/leaderboards.schema.json",
+  "Name": "Defi du jour 5",
+  "SortOrder": "desc",
+  "UpdateType": "keepBest",
+  "ResetConfig": {
+    "Start": "2026-12-11T00:00:00Z",
+    "Schedule": "@every 168h",
+    "Archive": false
+  }
+}

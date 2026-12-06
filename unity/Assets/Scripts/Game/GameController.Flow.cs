@@ -47,6 +47,7 @@ namespace TenGo.Game
                 panel.name = "GameOverPanelClosing";
                 Tw.Run(panel.gameObject, Tw.Seq(Tw.FadeOut(panel.gameObject, 0.18f), Tw.Remove(panel.gameObject)));
                 _gameOverPanel = null;
+                _rankingCard = null;
             }
             _zones.Clear();
             FadeOutAllBubbles(0.2f);
