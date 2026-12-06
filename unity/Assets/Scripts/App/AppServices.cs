@@ -22,6 +22,7 @@ namespace TenGo.App
             public ICoinStore CoinStore;
             public IConsentFlow Consent;
             public IAdsSdk AdsSdk;
+            public IDailyLeaderboard DailyBoard;
         }
 
         public readonly ISaveStore Store;
@@ -49,6 +50,7 @@ namespace TenGo.App
         public readonly InterstitialAdManager Interstitials;
         public readonly RewardedAdManager Rewarded;
         public readonly IDuelBackend Duels;
+        public readonly IDailyLeaderboard DailyBoard;
         public readonly IPlayServices Play;
         public readonly IAdFreeStore AdFreeStore;
         public readonly ICoinStore CoinStore;
@@ -93,6 +95,7 @@ namespace TenGo.App
             Rewarded = new RewardedAdManager(new RewardedPolicy(store, clock),
                 o.Rewarded ?? RealServices.Rewarded(AdsSdk, Analytics) ?? new SimulatedRewardedAds(), interstitialPolicy, Analytics);
             Play = o.Play ?? RealServices.Play(Settings, Streak) ?? new LogPlayServices(Settings);
+            DailyBoard = o.DailyBoard ?? RealServices.DailyBoard(() => Play.PlayerName) ?? new SimulatedDailyLeaderboard(() => Play.PlayerName);
             Duels = o.Duels ?? RealServices.Duels(DuelHistory, () => Play.PlayerName) ?? new SimulatedDuelBackend(DuelHistory);
             var realStore = RealServices.Store(StoreFlow, AdFree);
             AdFreeStore = o.AdFreeStore ?? realStore as IAdFreeStore ?? new SimulatedAdFreeStore(AdFree);

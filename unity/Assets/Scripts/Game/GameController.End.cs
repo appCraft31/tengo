@@ -31,7 +31,10 @@ namespace TenGo.Game
             switch (Kind)
             {
                 case GameModeKind.Normal: _s.Play.SubmitScore(Leaderboard.Normal, _score); break;
-                case GameModeKind.Daily: _s.Play.SubmitScore(Leaderboard.Daily, _score); break;
+                case GameModeKind.Daily:
+                    _s.Play.SubmitScore(Leaderboard.Daily, _score);
+                    SubmitDailyRanking();
+                    break;
                 case GameModeKind.Rush: _s.Play.SubmitScore(Leaderboard.Rush, _score); break;
                 case GameModeKind.Duel: PublishDuelResult(); break;
             }

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/leaderboards.schema.json",
+  "Name": "Défi du jour 6",
+  "SortOrder": "desc",
+  "UpdateType": "keepBest",
+  "ResetConfig": {
+    "Start": "2026-12-12T00:00:00Z",
+    "Schedule": "@every 168h",
+    "Archive": false
+  }
+}

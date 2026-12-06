@@ -14,6 +14,7 @@ namespace TenGo.App
     /// | `TENGO_ADMOB` | AdMob (interstitielles, récompensées), UMP (Android), ATT (iOS) |
     /// | `TENGO_FIREBASE` | Firebase Analytics, Auth anonyme, Firestore (duels) |
     /// | `TENGO_IAP` | Unity IAP (pièces, mod « sans pub », restauration) |
+    /// | `TENGO_UGS` | Unity Gaming Services : classement du défi du jour (Leaderboards) |
     ///
     /// Classements, avis, notifications, partage : toujours réels sur appareil.
     /// Chaque fabrique rend `null` quand le service réel n'est pas disponible.
@@ -80,6 +81,16 @@ namespace TenGo.App
         {
 #if TENGO_FIREBASE && !UNITY_EDITOR
             return new FirestoreDuelBackend(history, playerName);
+#else
+            return null;
+#endif
+        }
+
+        /// Classement en ligne du défi du jour (Unity Leaderboards).
+        public static IDailyLeaderboard DailyBoard(Func<string> playerName)
+        {
+#if TENGO_UGS && !UNITY_EDITOR
+            return new UgsDailyLeaderboard(playerName);
 #else
             return null;
 #endif

@@ -327,6 +327,7 @@ namespace TenGo.Game
             _gameOverOverlay = null;
             Kill(_gameOverPanel);
             _gameOverPanel = null;
+            _rankingCard = null;
             PruneZones();
             _messageLabel.gameObject.SetActive(false);
             _isWinState = false;

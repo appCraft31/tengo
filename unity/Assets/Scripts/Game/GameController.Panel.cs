@@ -226,6 +226,9 @@ namespace TenGo.Game
                 AddFactRow(list, rows[i], rows.Count * rowH / 2 - rowH * (i + 0.5f), cw, rowH, i > 0, z);
             cursor -= rows.Count * rowH;
 
+            // Défi du jour : podium et place du joueur au classement en ligne.
+            if (Kind == GameModeKind.Daily) cursor = AddRankingCard(content, cursor, cw, z);
+
             // Actions.
             cursor -= D(16);
             PuzzleLevel nextPuzzle = null;

@@ -740,8 +740,8 @@ PlayerSettings:
   webEnableSubmoduleStrippingCompatibility: 0
   webProgressiveAssetLoading: 0
   scriptingDefineSymbols:
-    Android: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP
-    iPhone: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP
+    Android: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP;TENGO_UGS
+    iPhone: TENGO_ADMOB;TENGO_FIREBASE;TENGO_IAP;TENGO_UGS
   additionalCompilerArguments: {}
   platformArchitecture:
     iPhone: 1
