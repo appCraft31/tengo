@@ -65,6 +65,7 @@ namespace TenGo.Screens
         {
             _firstRun = firstRun;
             TapOnRelease = true;
+            S.Analytics.TutorialBegin(firstRun);
             ShowStep(false);
         }
 

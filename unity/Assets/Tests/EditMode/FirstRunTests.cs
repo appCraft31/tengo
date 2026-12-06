@@ -17,6 +17,9 @@ namespace TenGo.Tests
             public void SeedPlanted(int power, bool strengthened) => Events.Add("seed_planted");
             public void FirstGameStart(string mode, long seconds) => Events.Add("first_game_start:" + mode + ":" + seconds);
             public void FirstGameComplete(string mode, int score, bool won, long seconds) => Events.Add("first_game_complete:" + mode + ":" + score + ":" + seconds);
+            public void LevelStart(string mode) => Events.Add("level_start:" + mode);
+            public void FirstChainComplete(string mode, int length, long seconds) => Events.Add("first_chain_complete:" + mode + ":" + length + ":" + seconds);
+            public void SecondGameStart(string mode, long seconds) => Events.Add("second_game_start:" + mode + ":" + seconds);
         }
 
         [Test]
@@ -43,6 +46,32 @@ namespace TenGo.Tests
         }
 
         [Test]
+        public void ActivationFunnelIsMeasuredOnce()
+        {
+            var store = new MemorySaveStore();
+            var clock = new FixedClock(new DateTimeOffset(2026, 12, 3, 12, 0, 0, TimeSpan.Zero));
+            var analytics = new RecordingAnalytics();
+            var firstRun = new FirstRunState(store, clock, analytics);
+            firstRun.Bootstrap();
+            clock.Advance(TimeSpan.FromSeconds(30));
+            firstRun.GameStarted("normal");
+            clock.Advance(TimeSpan.FromSeconds(8));
+            firstRun.ChainCommitted("normal", 3);
+            firstRun.ChainCommitted("normal", 5);
+            clock.Advance(TimeSpan.FromSeconds(60));
+            firstRun.GameCompleted("normal", 300, true);
+            firstRun.ChainCommitted("normal", 2);
+            clock.Advance(TimeSpan.FromSeconds(2));
+            firstRun.GameStarted("daily");
+            firstRun.GameStarted("normal");
+            CollectionAssert.AreEqual(new[]
+            {
+                "first_game_start:normal:30", "first_chain_complete:normal:3:38",
+                "first_game_complete:normal:300:98", "second_game_start:daily:100",
+            }, analytics.Events);
+        }
+
+        [Test]
         public void ExistingPlayerIsNotMeasured()
         {
             var store = new MemorySaveStore();
@@ -53,7 +82,9 @@ namespace TenGo.Tests
             Assert.IsFalse(firstRun.IsPending);
             Assert.AreEqual("done", store.GetString(SaveKeys.FirstRunState));
             firstRun.GameStarted("normal");
+            firstRun.ChainCommitted("normal", 4);
             Assert.IsFalse(firstRun.GameCompleted("normal", 1, true));
+            firstRun.GameStarted("normal");
             Assert.IsEmpty(analytics.Events);
         }
     }

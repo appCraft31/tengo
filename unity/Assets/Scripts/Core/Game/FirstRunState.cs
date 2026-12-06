@@ -62,11 +62,28 @@ namespace TenGo.Core
         }
 
         /// Début d'une partie : ne journalise que la première de l'installation.
+        /// La première lancée après la toute première partie terminée journalise
+        /// `second_game_start` (une seule fois, installations mesurées seulement).
         public void GameStarted(string mode)
         {
+            if (_store.GetBool(SaveKeys.SecondGamePending))
+            {
+                _store.SetBool(SaveKeys.SecondGamePending, false);
+                _analytics?.SecondGameStart(mode, SecondsSinceFirstOpen);
+                return;
+            }
             if (!IsPending || _store.GetBool(SaveKeys.FirstGameStartLogged)) return;
             _store.SetBool(SaveKeys.FirstGameStartLogged, true);
             _analytics?.FirstGameStart(mode, SecondsSinceFirstOpen);
+        }
+
+        /// Chaîne validée en partie : la première de l'installation journalise
+        /// `first_chain_complete` (temps de compréhension de la règle).
+        public void ChainCommitted(string mode, int length)
+        {
+            if (!IsPending || _store.GetBool(SaveKeys.FirstChainLogged)) return;
+            _store.SetBool(SaveKeys.FirstChainLogged, true);
+            _analytics?.FirstChainComplete(mode, length, SecondsSinceFirstOpen);
         }
 
         /// Fin d'une partie : la première de l'installation journalise
@@ -76,6 +93,7 @@ namespace TenGo.Core
             if (!IsPending) return false;
             long seconds = SecondsSinceFirstOpen;
             _store.SetString(SaveKeys.FirstRunState, Done);
+            _store.SetBool(SaveKeys.SecondGamePending, true);
             _analytics?.FirstGameComplete(mode, score, won, seconds);
             FirstGameCompleted?.Invoke();
             return true;

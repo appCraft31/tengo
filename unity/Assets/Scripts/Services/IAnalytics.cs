@@ -28,6 +28,8 @@ namespace TenGo.Services
         void NoAdsOfferDeclined(string source);
         /// `shop_from_game` (reason).
         void ShopOpenedFromGame(string reason);
+        /// `tutorial_begin` (first_run) : tutoriel jouable affiché.
+        void TutorialBegin(bool firstRun);
         /// `tutorial_complete`.
         void TutorialComplete();
         /// `tutorial_skip` (step) : tutoriel jouable passé avant la fin.

@@ -56,6 +56,7 @@ namespace TenGo.Core
             _missions.EnsureRolled(DayKeys.Challenge(_clock));
             bool protectedByShield = _streak.RegisterPlay();
             List<StreakMilestone> paid = _streak.AwardMilestones(_streak.Current);
+            _analytics?.LevelStart(mode.AnalyticsName);
             _firstRun?.GameStarted(mode.AnalyticsName);
             return new GameStartInfo(protectedByShield, paid);
         }
@@ -68,6 +69,7 @@ namespace TenGo.Core
             _missions.ReportChain(length);
             _stats.ReportChain(length);
             _missions.ReportScore(points);
+            _firstRun?.ChainCommitted(mode.AnalyticsName, length);
             return _achievements.CheckForNewUnlocks();
         }
 
