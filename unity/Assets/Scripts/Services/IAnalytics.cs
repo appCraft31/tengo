@@ -8,6 +8,8 @@ namespace TenGo.Services
     /// arrive à l'étape 7 (`LogAnalytics` en attendant).
     public interface IAnalytics : IGameAnalytics
     {
+        /// Envoie un événement déjà construit (`AnalyticsCatalog`), sans méthode dédiée.
+        void Track(AnalyticsEvent e);
         /// `flower_used` (power, length).
         void FlowerUsed(int power, int chainLength);
         /// `flower_placed` (power).

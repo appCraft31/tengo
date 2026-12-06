@@ -125,5 +125,39 @@ namespace TenGo.Tests
                 "mirror_opened games=12 repertoire=4", "mirror_insight_shown kind=pace",
             }, log.Events);
         }
+
+        [Test]
+        public void PuzzleEventsCarryLevelAndAttempt()
+        {
+            var a = new PuzzleAttempt(1, 4, 3, true);
+            Assert.AreEqual("level_start level_name=puzzle game_mode=puzzle puzzle_level_id=w01_l04 world_id=w01 level_index=l04 " +
+                "content_version=puzzle_v1 attempt_number=3 attempt_bucket=a2_3 is_replay=yes", AnalyticsCatalog.PuzzleLevelStart(a).ToString());
+            a.AddActiveTime(0.6); a.AddActiveTime(5); a.AddMove(); a.AddMove();
+            var end = AnalyticsCatalog.PuzzleLevelEnd(a, PuzzleAttemptResult.Abandon, "back", 40, 0, 7);
+            Assert.AreEqual("abandon", end["result"]);
+            Assert.AreEqual("s0", end["stars"]);
+            Assert.AreEqual(1L, end["active_time_s"], "un delta aberrant (> 1 s) est ignoré");
+            Assert.AreEqual(2L, end["moves_used"]);
+            Assert.LessOrEqual(end.Parameters.Count, 25, "limite Firebase : 25 paramètres");
+            Assert.AreEqual("frontier_level=done", AnalyticsCatalog.PuzzleMapView(1, 20, 60, 0, "menu").ToString().Split(' ')[^1]);
+        }
+
+        [Test]
+        public void PuzzleAttemptCounterAndBuckets()
+        {
+            var store = new MemorySaveStore();
+            var catalog = new PuzzleCatalog(new[] { new PuzzleLevel(1, 1, "|55|", 1, 10, 20) });
+            var progress = new PuzzleProgressRepository(store, catalog);
+            Assert.AreEqual(1, PuzzleMetrics.Begin(store, progress, 1, 1).Number);
+            progress.Record(1, 1, 2);
+            var second = PuzzleMetrics.Begin(store, progress, 1, 1);
+            Assert.AreEqual(2, second.Number);
+            Assert.IsTrue(second.IsReplay);
+            Assert.IsTrue(second.End());
+            Assert.IsFalse(second.End(), "une seule fin par essai");
+            Assert.AreEqual("first", PuzzleMetrics.AttemptBucket(1));
+            Assert.AreEqual("a4_9", PuzzleMetrics.AttemptBucket(9));
+            Assert.AreEqual("a10_plus", PuzzleMetrics.AttemptBucket(10));
+        }
     }
 }

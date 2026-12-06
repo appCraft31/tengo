@@ -384,6 +384,50 @@ namespace TenGo.Tests
         }
 
         [Test]
+        public void PuzzleAttemptsAreMeasuredPerLevel()
+        {
+            Start(GameLaunch.Puzzle(1, 1));
+            var start = _analytics.Sent.FindLast(e => e.Name == "level_start");
+            Assert.AreEqual("w01_l01", start["puzzle_level_id"]);
+            Assert.AreEqual(1L, start["attempt_number"]);
+            Assert.AreEqual("no", start["is_replay"]);
+            var plan = BoardSolver.SolveToEmpty(Game.Grid);
+            foreach (var p in plan) { WaitIdle(); Drag(p); Advance(0.3f); }
+            for (float t = 0; t < 4 && !Game.IsGameOver; t += Dt) Step();
+            Advance(1.5f);
+            var end = _analytics.Sent.FindLast(e => e.Name == "level_end");
+            Assert.AreEqual("win", end["result"]);
+            Assert.AreEqual((long)plan.Count, end["moves_used"]);
+            Assert.AreEqual(0L, end["bubbles_left"]);
+            Assert.AreEqual("s" + S.Puzzles.Stars(1, 1), end["stars"]);
+            Assert.Greater((long)end["active_time_s"], 0L);
+            Assert.AreEqual(1, _analytics.Count("puzzle_first_clear"));
+            Assert.AreEqual(1, _analytics.Count("level_end"), "une seule fin par essai");
+        }
+
+        [Test]
+        public void PuzzleReplayAndBackAreSeparateAttempts()
+        {
+            Start(GameLaunch.Puzzle(1, 2));
+            Game.QaForceGameOver(20, 2, 1);
+            Advance(2f);
+            Assert.AreEqual("blocked", _analytics.Sent.FindLast(e => e.Name == "level_end")["result"]);
+            Assert.IsNotNull(Game.PanelButtonPoint("replayBtn"));
+            Tap(Game.PanelButtonPoint("replayBtn").Value);
+            Advance(1.5f);
+            var restart = _analytics.Sent.FindLast(e => e.Name == "level_start");
+            Assert.AreEqual(2L, restart["attempt_number"], "« Rejouer » ouvre un nouvel essai");
+            Assert.AreEqual("a2_3", restart["attempt_bucket"]);
+            Game.Back();
+            Advance(0.5f);
+            var abandon = _analytics.Sent.FindLast(e => e.Name == "level_end");
+            Assert.AreEqual("abandon", abandon["result"]);
+            Assert.AreEqual("back", abandon["exit_reason"]);
+            Assert.AreEqual(2, _analytics.Count("level_end"));
+            Assert.AreEqual(0, _analytics.Count("puzzle_first_clear"));
+        }
+
+        [Test]
         public void DuelPublishesItsResult()
         {
             Start(GameLaunch.Duel(123456, null));

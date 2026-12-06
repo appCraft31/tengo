@@ -56,7 +56,8 @@ namespace TenGo.Core
             _missions.EnsureRolled(DayKeys.Challenge(_clock));
             bool protectedByShield = _streak.RegisterPlay();
             List<StreakMilestone> paid = _streak.AwardMilestones(_streak.Current);
-            _analytics?.LevelStart(mode.AnalyticsName);
+            // Le puzzle envoie ses propres level_start/level_end, par essai et par niveau (GameController.PuzzleMetrics).
+            if (mode.Kind != GameModeKind.Puzzle) _analytics?.LevelStart(mode.AnalyticsName);
             _firstRun?.GameStarted(mode.AnalyticsName);
             return new GameStartInfo(protectedByShield, paid);
         }
@@ -165,7 +166,7 @@ namespace TenGo.Core
                     if (input.Puzzle != null && won) stars = input.Puzzle.Stars(score);
                     break;
             }
-            if (!isDemo) _analytics?.LevelEnd(mode.AnalyticsName, score, won);
+            if (!isDemo && mode.Kind != GameModeKind.Puzzle) _analytics?.LevelEnd(mode.AnalyticsName, score, won);
 
             // Miroir cognitif, graine de dix, première partie (parité `recordScore`).
             MirrorInsight? insight = null;

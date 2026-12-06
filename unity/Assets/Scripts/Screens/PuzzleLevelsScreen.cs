@@ -24,10 +24,18 @@ namespace TenGo.Screens
         /// Prochain niveau à résoudre (premier déverrouillé sans étoile), 0 s'il n'y en a pas.
         public int NextLevelIndex { get; private set; }
 
+        /// Provenance du prochain affichage, pour `puzzle_map_view` : « menu » par
+        /// défaut, « game » au retour d'une partie (posé par GameController).
+        public static string NextEntryPoint = "menu";
+
         public PuzzleLevelsScreen(AppRoot app, int world) : base(app, "PuzzleLevelsScreen")
         {
             _world = world;
             Build();
+            string entry = NextEntryPoint;
+            NextEntryPoint = "menu";
+            S.Analytics.Track(AnalyticsCatalog.PuzzleMapView(_world, S.Puzzles.CompletedCount(_world), S.Puzzles.TotalStars(_world),
+                NextLevelIndex, entry));
         }
 
         static float Pt(float v) => Design.Pt(v);
