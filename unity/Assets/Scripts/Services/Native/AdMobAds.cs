@@ -162,7 +162,8 @@ namespace TenGo.Services
     /// Vidéo récompensée AdMob (RewardedAdManager.swift, partie réseau), au
     /// format « avec récompense » sur les deux plateformes (servi aussi par
     /// Unity Ads). La récompense est versée à la FERMETURE, pour que l'effet se
-    /// joue sous les yeux du joueur.
+    /// joue sous les yeux du joueur, y compris si le SDK la signale juste après
+    /// (`RewardedSettlement`).
     public sealed class AdMobRewardedAds : IRewardedAds
     {
         readonly AdMobSdk _sdk;
@@ -208,23 +209,29 @@ namespace TenGo.Services
             }
             var ad = _ad;
             _ad = null;
-            bool earned = false, finished = false;
-            void Finish()
+            // Fermeture et récompense peuvent arriver dans n'importe quel ordre
+            // (Unity Ads signale parfois la récompense après la fermeture).
+            Core.RewardedSettlement settlement = null;
+            settlement = new Core.RewardedSettlement(rewarded =>
             {
-                if (finished) return;
-                finished = true;
                 ad.Destroy();
-                if (earned) onReward?.Invoke();
-                onDismiss?.Invoke(earned);
+                if (settlement.EarnedLate) Debug.Log("[AdMob] Récompense reçue après la fermeture : versée quand même");
+                if (rewarded) onReward?.Invoke();
+                onDismiss?.Invoke(rewarded);
                 Preload();
-            }
-            ad.OnAdFullScreenContentClosed += () => MainThread.Run(Finish);
+            });
+            ad.OnAdFullScreenContentClosed += () => MainThread.Run(() =>
+            {
+                settlement.Closed(Time.realtimeSinceStartupAsDouble);
+                if (!settlement.Resolved)
+                    MainThread.When(() => { settlement.Tick(Time.realtimeSinceStartupAsDouble); return settlement.Resolved; }, () => { });
+            });
             ad.OnAdFullScreenContentFailed += e => MainThread.Run(() =>
             {
                 Debug.Log("[AdMob] Récompensée échec affichage : " + e?.GetMessage());
-                Finish();
+                settlement.Failed();
             });
-            ad.Show(_ => MainThread.Run(() => earned = true));
+            ad.Show(_ => MainThread.Run(settlement.Earned));
         }
     }
 }

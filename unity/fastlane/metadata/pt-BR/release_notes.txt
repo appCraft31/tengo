@@ -1,1 +1,1 @@
-• Correções e melhorias de estabilidade.
+• Novo: ranking do desafio diário! Veja sua posição e o pódio dos 3 melhores assim que a partida acabar.
