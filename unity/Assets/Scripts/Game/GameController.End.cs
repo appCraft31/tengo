@@ -37,6 +37,7 @@ namespace TenGo.Game
                     break;
                 case GameModeKind.Rush: _s.Play.SubmitScore(Leaderboard.Rush, _score); break;
                 case GameModeKind.Duel: PublishDuelResult(); break;
+                case GameModeKind.Puzzle: EndPuzzleAttempt(_isWinState, _lastResult.PuzzleStars); break;
             }
             if (Kind != GameModeKind.Demo) AnnounceAchievements(_lastResult.NewAchievements);
             _app.FlushSave();

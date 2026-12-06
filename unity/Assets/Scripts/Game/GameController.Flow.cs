@@ -23,6 +23,8 @@ namespace TenGo.Game
 
         void PerformReset()
         {
+            // Redémarrage en cours de puzzle : l'essai inachevé compte comme abandon.
+            AbandonPuzzleAttempt("restart");
             IsAnimating = true;
             _messageLabel.gameObject.SetActive(false);
             _app.SetBackground(Look.Background);
@@ -55,7 +57,11 @@ namespace TenGo.Game
             After(0.25f, () =>
             {
                 if (Kind == GameModeKind.Daily && _dailyToday != null) _grid = _dailyToday.Grid;
-                else if (Kind == GameModeKind.Puzzle && _puzzleLevel != null) _grid = _puzzleLevel.MakeGrid();
+                else if (Kind == GameModeKind.Puzzle && _puzzleLevel != null)
+                {
+                    _grid = _puzzleLevel.MakeGrid();
+                    BeginPuzzleAttempt();
+                }
                 else if (Kind == GameModeKind.Rush) _grid = GridModel.Generate(_rushRng);
                 else
                 {
@@ -211,6 +217,7 @@ namespace TenGo.Game
 
         void GoBackToMenu()
         {
+            AbandonPuzzleAttempt("back");
             _boosterCoach?.Dismiss();
             _boosterCoach = null;
             // Le défi du jour ne se sauvegarde pas dans l'emplacement « Continuer ».
@@ -222,7 +229,10 @@ namespace TenGo.Game
                 if (_disposed) return;
                 switch (Kind)
                 {
-                    case GameModeKind.Puzzle: _app.Router.ShowPuzzleLevels(_puzzleLevel?.World ?? 1); break;
+                    case GameModeKind.Puzzle:
+                        Screens.PuzzleLevelsScreen.NextEntryPoint = "game";
+                        _app.Router.ShowPuzzleLevels(_puzzleLevel?.World ?? 1);
+                        break;
                     case GameModeKind.Duel: _app.Router.ShowDuel(); break;
                     default: _app.Router.ShowMenu(); break;
                 }

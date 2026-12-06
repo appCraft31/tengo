@@ -299,6 +299,7 @@ namespace TenGo.Game
             if (!_resuming)
             {
                 GameStartInfo start = _s.Coordinator.OnGameStarted(Mode);
+                BeginPuzzleAttempt();
                 if (start.StreakProtected) FlashMessage(Loc.T("streak.protected"), 2.4f);
                 _s.Play.RegisterGameAndMaybeRequestNotifications();
             }
@@ -341,6 +342,7 @@ namespace TenGo.Game
             if (_disposed) return;
             if (Kind == GameModeKind.Normal) MaybeOfferHintVideo();
             UpdateRush(dt);
+            TickPuzzleAttempt(dt);
         }
 
         // MARK: - Outils
@@ -406,6 +408,7 @@ namespace TenGo.Game
         public void Dispose()
         {
             if (_disposed) return;
+            AbandonPuzzleAttempt("quit");
             _disposed = true;
             _boosterCoach?.Dismiss();
             _juice?.ResetTimeScale();

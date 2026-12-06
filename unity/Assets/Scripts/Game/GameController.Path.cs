@@ -218,6 +218,7 @@ namespace TenGo.Game
             // Score réel crédité tout de suite ; l'affichage attend la bulle « +N ».
             _score += points;
             if (Kind != GameModeKind.Demo) AnnounceAchievements(_s.Coordinator.OnChainCommitted(Mode, length, points));
+            CountPuzzleMove();
             ShowScorePopup(points, popupOrigin, tier);
 
             SoundManager.Shared.PlayCombo(length);

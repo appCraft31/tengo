@@ -10,6 +10,7 @@ namespace TenGo.Services
         protected abstract void Send(AnalyticsEvent e);
         public abstract void SetUserProperty(string name, string value);
 
+        public void Track(AnalyticsEvent e) => Send(e);
         public void LevelEnd(string mode, int score, bool won) => Send(AnalyticsCatalog.LevelEnd(mode, score, won));
         public void DailyChallengePlayed(int score) => Send(AnalyticsCatalog.DailyChallengePlayed(score));
         public void MirrorInsightShown(string kind) => Send(AnalyticsCatalog.MirrorInsightShown(kind));

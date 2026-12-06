@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 
 namespace TenGo.Core
@@ -141,6 +142,55 @@ namespace TenGo.Core
 
         public static AnalyticsEvent SecondGameStart(string mode, long secondsSinceFirstOpen) =>
             new AnalyticsEvent("second_game_start").Add("mode", mode).Add("seconds_since_first_open", secondsSinceFirstOpen);
+
+        // MARK: Mode puzzle (essais par niveau)
+
+        /// Contexte commun des événements d'un essai de puzzle.
+        static AnalyticsEvent PuzzleContext(AnalyticsEvent e, PuzzleAttempt a) =>
+            e.Add("level_name", "puzzle")
+                .Add("game_mode", "puzzle")
+                .Add("puzzle_level_id", PuzzleMetrics.LevelId(a.World, a.Index))
+                .Add("world_id", PuzzleMetrics.WorldId(a.World))
+                .Add("level_index", PuzzleMetrics.LevelIndexId(a.Index))
+                .Add("content_version", PuzzleMetrics.ContentVersion)
+                .Add("attempt_number", a.Number)
+                .Add("attempt_bucket", PuzzleMetrics.AttemptBucket(a.Number))
+                .Add("is_replay", PuzzleMetrics.YesNo(a.IsReplay));
+
+        /// `level_start` d'un essai de puzzle (lancement, « Rejouer », redémarrage).
+        public static AnalyticsEvent PuzzleLevelStart(PuzzleAttempt a) => PuzzleContext(new AnalyticsEvent("level_start"), a);
+
+        /// `level_end` d'un essai de puzzle : une fois par essai, victoire, blocage ou abandon.
+        public static AnalyticsEvent PuzzleLevelEnd(PuzzleAttempt a, PuzzleAttemptResult result, string exitReason, int score,
+            int stars, int bubblesLeft) =>
+            PuzzleContext(new AnalyticsEvent("level_end"), a)
+                .Add("success", result == PuzzleAttemptResult.Win ? 1 : 0)
+                .Add("score", score)
+                .Add("result", PuzzleMetrics.ResultName(result))
+                .Add("exit_reason", exitReason)
+                .Add("stars", PuzzleMetrics.StarsLabel(stars))
+                .Add("stars_earned", stars)
+                .Add("active_time_s", (long)Math.Round(a.ActiveSeconds))
+                .Add("moves_used", a.Moves)
+                .Add("bubbles_left", bubblesLeft);
+
+        /// `puzzle_first_clear` : première résolution du niveau (essai et temps compris).
+        public static AnalyticsEvent PuzzleFirstClear(PuzzleAttempt a, int stars) =>
+            PuzzleContext(new AnalyticsEvent("puzzle_first_clear"), a)
+                .Add("stars", PuzzleMetrics.StarsLabel(stars))
+                .Add("stars_earned", stars)
+                .Add("active_time_s", (long)Math.Round(a.ActiveSeconds));
+
+        /// `puzzle_map_view` : écran de choix des niveaux affiché.
+        public static AnalyticsEvent PuzzleMapView(int world, int completed, int starsTotal, int frontier, string entryPoint) =>
+            new AnalyticsEvent("puzzle_map_view")
+                .Add("game_mode", "puzzle")
+                .Add("world_id", PuzzleMetrics.WorldId(world))
+                .Add("content_version", PuzzleMetrics.ContentVersion)
+                .Add("entry_point", entryPoint)
+                .Add("completed_levels", completed)
+                .Add("stars_total", starsTotal)
+                .Add("frontier_level", frontier > 0 ? PuzzleMetrics.LevelIndexId(frontier) : "done");
 
         static string Truncate(string s, int max) => s == null ? "" : s.Length <= max ? s : s.Substring(0, max);
     }
