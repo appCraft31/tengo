@@ -29,7 +29,7 @@ namespace TenGo.Editor
         public static string Json(int slot, DateTime firstResetUtc) =>
             "{\n" +
             "  \"$schema\": \"https://ugs-config-schemas.unity3d.com/v1/leaderboards.schema.json\",\n" +
-            "  \"Name\": \"Défi du jour " + slot + "\",\n" +
+            "  \"Name\": \"Defi du jour " + slot + "\",\n" +
             "  \"SortOrder\": \"desc\",\n" +
             "  \"UpdateType\": \"keepBest\",\n" +
             "  \"ResetConfig\": {\n" +

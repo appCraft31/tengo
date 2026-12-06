@@ -844,11 +844,11 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 
+  cloudProjectId: 9b5cfce2-bbc0-4572-9386-1f3c94ca3e50
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: 
-  organizationId: 
+  projectName: 'Ten Go: Number Math Puzzle'
+  organizationId: 5ad982ee-e7d6-492d-0000-0840563e7264
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

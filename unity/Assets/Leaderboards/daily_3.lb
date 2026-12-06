@@ -1,6 +1,6 @@
 {
   "$schema": "https://ugs-config-schemas.unity3d.com/v1/leaderboards.schema.json",
-  "Name": "Défi du jour 3",
+  "Name": "Defi du jour 3",
   "SortOrder": "desc",
   "UpdateType": "keepBest",
   "ResetConfig": {
