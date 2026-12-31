@@ -1,1 +1,1 @@
-numbers,match,sum,add,addition,brain,logic,offline,daily,challenge,connect,relaxing,zen,duel,mental
+sum,connect,match,relaxing,logic,math,zen,calm,daily,offline,merge,link,pair,addition,mental,game
