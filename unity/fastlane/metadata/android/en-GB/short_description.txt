@@ -1,1 +1,1 @@
-Connect numbers that add up to 10: a relaxing sum 10 puzzle and brain game
+Connect numbers, make 10 and clear the grid in a relaxing daily sum puzzle.
